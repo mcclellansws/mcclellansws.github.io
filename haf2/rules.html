@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="The Hand and Foot house rules used with this scorecard.">
+	<title>Hand and Foot Rules</title>
+	<link rel="stylesheet" href="stylesheet.css">
+	<link rel="stylesheet" href="rules.css">
+</head>
+<body>
+	<header class="site-header">
+		<div class="site-header-inner">
+			<a class="brand" href="index.html">
+				<span class="brand-mark" aria-hidden="true">H&amp;F</span>
+				<span>
+					<strong>Hand and Foot</strong>
+					<span class="brand-caption">Rules and scoring</span>
+				</span>
+			</a>
+			<a class="rules-link" href="index.html">Play <span aria-hidden="true">↗</span></a>
+		</div>
+	</header>
+
+	<main class="page-shell rules-shell">
+		<section class="page-intro" aria-labelledby="page-title">
+			<p class="eyebrow">The house rules</p>
+			<h1 id="page-title">How to play Hand and Foot</h1>
+			<p>This page explains the house rules used with this scorecard. Hand and Foot has many variations, so agree on any differences before you start.</p>
+		</section>
+
+		<nav class="rules-toc" aria-label="On this page">
+			<a href="#goal">Goal</a>
+			<a href="#setup">Setup</a>
+			<a href="#table-talk">Table talk</a>
+			<a href="#turns">Turns and melds</a>
+			<a href="#going-out">Going out</a>
+			<a href="#scoring">Scoring</a>
+		</nav>
+
+		<div class="rules-content">
+			<section class="rules-card" id="goal">
+				<h2>Goal of the game</h2>
+				<p>Work with your teammates to play all the cards in your hand, then your foot, by forming melds. The team that legally goes out earns bonus points. The team with the highest score after all rounds wins.</p>
+			</section>
+
+			<section class="rules-card" id="setup">
+				<h2>Players and setup</h2>
+				<ul>
+					<li>Play with four players in two teams or six players in three teams. Teammates sit across from each other.</li>
+					<li>Use one more full deck than the number of players, including jokers: five decks for four players or seven decks for six.</li>
+					<li>Shuffle the cards and make several draw piles. Turn five cards face up to begin the discard pile.</li>
+					<li>Each player tries to cut exactly 22 cards from the draw piles. A successful cut earns that player’s team 100 points. Split the 22 cards into two piles of 11. Pass one pile to the player on your left and the other to the player on your right. After receiving one pile from each neighbor, choose one without looking to be your hand; set the other aside face down as your foot.</li>
+					<li>Play one round per player: four rounds with four players or six rounds with six players. The player to the left of the previous round’s starter begins the next round, so everyone starts once.</li>
+				</ul>
+			</section>
+
+			<section class="rules-card" id="table-talk">
+				<h2>Table talk</h2>
+				<p>This relaxed house-rule variant allows open table talk. Players may discuss cards and strategy, but keep it public: everyone must be able to hear what is said and see any cards that are shown. No secret notes, whispers, or private side conversations.</p>
+			</section>
+
+			<section class="rules-card" id="turns">
+				<h2>Turns and melds</h2>
+				<ol>
+					<li>Start your turn by drawing two cards from the draw piles. Instead, you may take the top five cards of the discard pile if you can use its top card with a natural pair already in your hand to start a new meld. Make that meld before picking up the other four cards. If your team has not melded yet, the new meld must also meet the round’s minimum.</li>
+					<li>A meld is three or more cards of the same rank. Threes cannot be melded, so discard them. A red three left in a hand or foot at the end of a round is worth −300 points; a black three is worth 0.</li>
+					<li>Twos and jokers are wild. A meld may contain at most two wild cards and must have at least twice as many natural cards as wild cards. For example, AA2 and AAAA22 are legal; AA22 and AAAA222 are not.</li>
+					<li>For your team’s first meld, lay down one or more melds whose cards total at least the minimum for that round: 50, 70, 90, 110, 130, and 150 points in rounds one through six. Use the card values below. After your team makes its first meld, later melds do not have to meet the minimum.</li>
+					<li>A meld becomes a book when it reaches seven cards. A clean book has no wild cards; a dirty book has at least one. Once a meld is a book, add only matching natural cards to it. Your team may start another meld of the same rank.</li>
+					<li>After playing any cards you want, discard one card to end your turn. Play then passes to the left.</li>
+				</ol>
+				<p>When your hand is empty, pick up your foot. If you discard the last card from your hand, your turn ends; begin playing from your foot on your next turn. If you play the last card from your hand into a meld, you may continue with your foot during the same turn.</p>
+			</section>
+
+			<section class="rules-card" id="going-out">
+				<h2>Going out</h2>
+				<p>To go out, a player must play—not discard—the last card in their foot into an open meld or book. Before going out, every teammate must have picked up their foot, and the team must have at least two clean books and two dirty books. The team that goes out earns 100 points.</p>
+			</section>
+
+			<section class="rules-card" id="scoring">
+				<h2>Scoring</h2>
+				<div class="score-reference-actions">
+					<p class="muted">Print this compact reference card to keep beside a new player.</p>
+					<button type="button" class="button button-secondary" onclick="window.print()">Print quick-reference card</button>
+				</div>
+				<div id="score-reference-card" class="score-reference-card">
+					<h3>Hand and Foot: Point Values</h3>
+					<div class="table-scroll">
+						<table>
+							<caption>Card, book, and bonus points</caption>
+							<thead>
+								<tr><th scope="col">Card or bonus</th><th scope="col">Points</th></tr>
+							</thead>
+							<tbody>
+								<tr><th scope="row">Clean book</th><td>500</td></tr>
+								<tr><th scope="row">Dirty book</th><td>300</td></tr>
+								<tr><th scope="row">Joker</th><td>50</td></tr>
+								<tr><th scope="row">Two</th><td>20</td></tr>
+								<tr><th scope="row">Ace</th><td>20</td></tr>
+								<tr><th scope="row">King through 8</th><td>10</td></tr>
+								<tr><th scope="row">7 through 4</th><td>5</td></tr>
+								<tr><th scope="row">Black 3</th><td>0</td></tr>
+								<tr><th scope="row">Red 3 left in hand or foot</th><td>−300</td></tr>
+								<tr><th scope="row">Going out</th><td>+100</td></tr>
+								<tr><th scope="row">Successful cut of 22</th><td>+100 per player</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<p>At the end of each round, add the book bonuses and the point values of all cards your team played into melds. Subtract the point values of cards left in your team’s hands and feet. Enter this signed net total, excluding red threes, in <strong>Net card points</strong>. The scorecard subtracts 300 points separately for each red three left in a hand or foot.</p>
+				<p>Round totals are added to the running game total. The highest total after all rounds wins. This scorecard also tracks player names, the starting player, successful cuts, books, and the team that went out.</p>
+			</section>
+		</div>
+
+		<aside class="rules-download">
+			<h2>Prefer a spreadsheet?</h2>
+			<p><a href="handandfoot.xls">Download the Hand and Foot score spreadsheet</a>.</p>
+		</aside>
+	</main>
+
+	<footer class="site-footer">
+		<p>Hand and Foot Scorecard</p>
+		<a href="index.html">Return to the scorecard</a>
+	</footer>
+</body>
+</html>

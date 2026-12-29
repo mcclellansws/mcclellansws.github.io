@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#123b2a">
+	<meta name="description" content="A simple Hand and Foot scorecard for four- and six-player games.">
+	<title>Hand and Foot Scorecard</title>
+	<link rel="stylesheet" href="stylesheet.css">
+	<script type="module" src="app.mjs"></script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="site-header-inner">
+			<a class="brand" href="index.html" aria-label="Hand and Foot Scorecard home">
+				<span class="brand-mark" aria-hidden="true">H&amp;F</span>
+				<span>
+					<strong>Hand and Foot</strong>
+					<span class="brand-caption">Scorecard</span>
+				</span>
+			</a>
+			<a class="rules-link" href="rules.html">How to play <span aria-hidden="true">↗</span></a>
+		</div>
+	</header>
+
+	<main class="page-shell">
+		<section class="page-intro" aria-labelledby="page-title">
+			<p class="eyebrow">Your game, all in one place</p>
+			<h1 id="page-title">Keep score together.</h1>
+			<p>Set up your teams and track each round. The scorecard handles the totals.</p>
+		</section>
+
+		<div class="status-row">
+			<p id="save-status" role="status" aria-live="polite"></p>
+			<p id="error-notice" class="error-notice" role="alert" hidden></p>
+		</div>
+		<p id="file-protocol-notice" class="error-notice" hidden>
+			Chrome cannot run this scorecard directly from a file. Open it through a local web server instead, such as
+			<code>python -m http.server 8000</code>, then visit
+			<code>http://localhost:8000/haf2/</code> from the repository root.
+		</p>
+		<script>
+			if (window.location.protocol === "file:") {
+				document.querySelector("#file-protocol-notice").hidden = false;
+			}
+		</script>
+
+		<section class="scoreboard-section" aria-labelledby="scoreboard-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow">Game at a glance</p>
+					<h2 id="scoreboard-title">Current scores</h2>
+				</div>
+				<p class="muted">Totals update as you enter each round.</p>
+			</div>
+			<div id="scoreboard" class="score-summary-grid"></div>
+		</section>
+
+		<section id="game-setup" class="setup-section" aria-label="Game setup"></section>
+
+		<section class="rounds-section" aria-labelledby="rounds-title">
+			<div class="section-heading rounds-section-heading">
+				<div>
+					<p class="eyebrow">Scorecard</p>
+					<h2 id="rounds-title">Rounds</h2>
+					<p class="muted">Click or tap cut and first-out; Tab or Enter cycles that round’s number fields.</p>
+				</div>
+				<div class="round-actions" aria-label="Game actions">
+					<a class="button button-primary" href="saves.html#save-current">Save game</a>
+					<a class="button button-secondary" href="saves.html#saved-games">Load game</a>
+					<button type="button" class="button button-secondary" data-action="random-start">Random start</button>
+					<button type="button" class="button button-secondary" data-action="random-teams">Random teams</button>
+					<button type="button" class="button button-secondary" data-action="clear-names">Clear names</button>
+					<button type="button" class="button button-secondary" data-action="clear-scores">Clear scores</button>
+					<button type="button" class="button button-danger" data-action="reset-game">Reset game</button>
+				</div>
+			</div>
+			<div id="rounds-area" class="round-list"></div>
+		</section>
+
+		<noscript>
+			<p class="error-notice">This scorecard needs JavaScript enabled to calculate and save scores.</p>
+		</noscript>
+	</main>
+
+	<footer class="site-footer">
+		<p>Hand and Foot Scorecard</p>
+		<button type="button" class="text-button" data-action="about">About this scorecard</button>
+	</footer>
+
+	<dialog id="about-dialog" aria-labelledby="about-title">
+		<div class="dialog-content">
+			<p class="eyebrow">About</p>
+			<h2 id="about-title">Hand and Foot Scorecard</h2>
+			<p>Game progress and saved game slots are stored in this browser on this device.</p>
+			<div class="dialog-actions">
+				<a class="button button-secondary" href="rules.html">Read the rules</a>
+				<button type="button" class="button button-primary" data-action="close-about">Done</button>
+			</div>
+		</div>
+	</dialog>
+</body>
+</html>

@@ -1,0 +1,267 @@
+.rules-shell {
+	max-width: 900px;
+}
+
+.rules-toc {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 22px;
+}
+
+.rules-toc a {
+	padding: 8px 12px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: var(--surface);
+	color: var(--green-800);
+	font-size: 12px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.rules-toc a:hover {
+	background: var(--green-100);
+}
+
+.rules-content {
+	display: grid;
+	gap: 14px;
+}
+
+.rules-card,
+.rules-download {
+	padding: 24px;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: var(--surface);
+	box-shadow: var(--shadow);
+}
+
+.rules-card h2,
+.rules-download h2 {
+	margin-bottom: 12px;
+	font-size: 21px;
+	letter-spacing: -.035em;
+}
+
+.rules-card p,
+.rules-card li,
+.rules-download p {
+	color: #46564c;
+	font-size: 15px;
+	line-height: 1.7;
+}
+
+.rules-card > :last-child,
+.rules-download > :last-child {
+	margin-bottom: 0;
+}
+
+.rules-card ul,
+.rules-card ol {
+	display: grid;
+	gap: 8px;
+	padding-left: 23px;
+}
+
+.table-scroll {
+	overflow-x: auto;
+	margin-block: 18px;
+}
+
+.rules-card table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+}
+
+.rules-card caption {
+	padding: 0 0 9px;
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 700;
+	text-align: left;
+}
+
+.score-reference-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.score-reference-actions p {
+	margin: 0;
+}
+
+.score-reference-card {
+	max-width: 380px;
+	padding: 14px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--surface-soft);
+}
+
+.score-reference-card h3 {
+	margin: 0 0 8px;
+	font-size: 16px;
+}
+
+.score-reference-card .table-scroll {
+	margin: 0;
+}
+
+.score-reference-card th,
+.score-reference-card td {
+	padding: 6px 8px;
+	font-size: 13px;
+	line-height: 1.25;
+}
+
+.score-reference-card thead th {
+	font-size: 10px;
+}
+
+.rules-card th,
+.rules-card td {
+	padding: 10px 12px;
+	border-bottom: 1px solid var(--line);
+	font-size: 14px;
+}
+
+.rules-card thead th {
+	background: var(--surface-soft);
+	color: var(--muted);
+	font-size: 11px;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+
+.rules-card tbody th {
+	font-weight: 600;
+}
+
+.rules-card tbody td {
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+.rules-download {
+	margin-top: 14px;
+	background: var(--green-100);
+}
+
+.rules-download a,
+.rules-card a {
+	color: var(--green-800);
+	font-weight: 700;
+	text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+	.rules-card,
+	.rules-download {
+		padding: 18px;
+	}
+
+	.score-reference-actions {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.rules-card p,
+	.rules-card li,
+	.rules-download p {
+		font-size: 14px;
+	}
+}
+
+@page {
+	margin: .4in;
+}
+
+@media print {
+	body {
+		min-width: 0;
+		background: #fff;
+	}
+
+	body > * {
+		display: none !important;
+	}
+
+	body > main.rules-shell {
+		display: block !important;
+		width: auto;
+		max-width: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.rules-shell > * {
+		display: none !important;
+	}
+
+	.rules-shell > .rules-content {
+		display: block !important;
+	}
+
+	.rules-content > * {
+		display: none !important;
+	}
+
+	.rules-content > #scoring {
+		display: block !important;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+
+	#scoring > * {
+		display: none !important;
+	}
+
+	#scoring > .score-reference-card {
+		display: block !important;
+		width: 3.35in;
+		max-width: none;
+		padding: .12in;
+		border: 1px solid #222;
+		border-radius: 0;
+		background: #fff;
+		box-shadow: none;
+		break-inside: avoid;
+	}
+
+	.score-reference-card h3 {
+		margin-bottom: 5px;
+		font-size: 10pt;
+	}
+
+	.score-reference-card .table-scroll {
+		overflow: visible;
+	}
+
+	.score-reference-card table {
+		table-layout: fixed;
+	}
+
+	.score-reference-card th,
+	.score-reference-card td {
+		padding: .025in .04in;
+		font-size: 8pt;
+		line-height: 1.15;
+	}
+
+	.score-reference-card th:first-child {
+		width: 72%;
+	}
+
+	.score-reference-card tbody td {
+		white-space: nowrap;
+	}
+}

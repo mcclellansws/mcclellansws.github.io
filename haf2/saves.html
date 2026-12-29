@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#123b2a">
+	<meta name="description" content="Save and load named Hand and Foot games on this browser.">
+	<title>Saved Games · Hand and Foot Scorecard</title>
+	<link rel="stylesheet" href="stylesheet.css">
+	<script type="module" src="saves.mjs"></script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="site-header-inner">
+			<a class="brand" href="index.html" aria-label="Hand and Foot Scorecard home">
+				<span class="brand-mark" aria-hidden="true">H&amp;F</span>
+				<span>
+					<strong>Hand and Foot</strong>
+					<span class="brand-caption">Saved games</span>
+				</span>
+			</a>
+			<a class="rules-link" href="index.html">Back to scorecard <span aria-hidden="true">↗</span></a>
+		</div>
+	</header>
+
+	<main class="page-shell">
+		<section class="page-intro" aria-labelledby="page-title">
+			<p class="eyebrow">Saved on this browser</p>
+			<h1 id="page-title">Saved games</h1>
+			<p>Save named copies of your scorecards, then load or update them when you play again.</p>
+		</section>
+
+		<p id="save-manager-status" class="save-manager-status" role="status" aria-live="polite"></p>
+
+		<section id="save-current" class="save-panel" aria-labelledby="save-current-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow">Create a slot</p>
+					<h2 id="save-current-title">Save current game</h2>
+				</div>
+				<p class="muted">Your in-progress scorecard continues to autosave separately.</p>
+			</div>
+			<form id="save-game-form" class="save-game-form">
+				<label for="save-game-name">
+					<span>Game name</span>
+					<input id="save-game-name" name="gameName" type="text" maxlength="60" required autocomplete="off" placeholder="For example, Friday night">
+				</label>
+				<button type="submit" class="button button-primary">Save game</button>
+			</form>
+		</section>
+
+		<section id="saved-games" class="save-panel" aria-labelledby="saved-games-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow">Your slots</p>
+					<h2 id="saved-games-title">Saved games</h2>
+				</div>
+				<p class="muted">Loading a slot replaces the current scorecard on this browser.</p>
+			</div>
+			<ol id="saved-games-list" class="saved-games-list"></ol>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<p>Saved games stay in this browser and do not sync between devices.</p>
+		<a class="text-button" href="index.html">Return to scorecard</a>
+	</footer>
+</body>
+</html>
