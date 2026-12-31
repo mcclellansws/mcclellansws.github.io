@@ -1,8 +1,8 @@
-# Hand and Foot Scorecard (Refactor Preview)
+# Hand and Foot Scorecard 2.0.0
 
-This refactored scorecard is being developed in `haf2/` and will be published at <https://mcclellansws.github.io/haf2/>. The original version remains available at <https://mcclellansws.github.io/haf/>; both source projects are in the [`mcclellansws.github.io` repository](https://github.com/mcclellansws/mcclellansws.github.io).
+Hand and Foot Scorecard 2.0.0 is available at <https://mcclellansws.github.io/haf2/> and released as [`haf2-v2.0.0`](https://github.com/mcclellansws/mcclellansws.github.io/releases/tag/haf2-v2.0.0). It is the primary version of the scorecard; the original version remains available at <https://mcclellansws.github.io/haf/> for players who still need it. Both source projects are in the [`mcclellansws.github.io` repository](https://github.com/mcclellansws/mcclellansws.github.io).
 
-This is a static, browser-based scorecard for four- or six-player Hand and Foot games. It does not implement card dealing or online play. The new version is being developed alongside the original so players can compare them.
+This is a static, browser-based scorecard for four- or six-player Hand and Foot games. It records scores but does not deal cards or provide computer opponents or online play.
 
 ## Features
 
@@ -36,7 +36,7 @@ node --test tests/score.test.mjs
 
 The active game and named save slots are stored in this browser's local storage for the site's origin. They are not uploaded or shared, and are not automatically transferred between browsers or devices. Cloud sync is not available. This version uses the separate `haf2SaveData` keys. It does not import, overwrite, or clear scores saved by the original `haf/` version. Clearing browser data can permanently remove either version's saves.
 
-Named games, dated sessions, game history, and player/team statistics are future goals, not features of this preview.
+This release stores games only in the current browser. It does not include cloud sync, shared online play, game history, or player/team statistics.
 
 ## Project files
 
