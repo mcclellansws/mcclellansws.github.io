@@ -7,19 +7,24 @@
 	<meta name="description" content="A simple Hand and Foot scorecard for four- and six-player games.">
 	<title>Hand and Foot Scorecard</title>
 	<link rel="stylesheet" href="stylesheet.css">
+	<link rel="icon" type="image/webp" href="assets/favicon.webp">
 	<script type="module" src="app.mjs"></script>
 </head>
 <body>
-	<header class="site-header">
+	<header class="site-header scorecard-header">
 		<div class="site-header-inner">
 			<a class="brand" href="index.html" aria-label="Hand and Foot Scorecard home">
-				<span class="brand-mark" aria-hidden="true">H&amp;F</span>
+				<span class="brand-mark" aria-hidden="true"><img src="assets/banner.webp" alt=""></span>
 				<span>
 					<strong>Hand and Foot</strong>
 					<span class="brand-caption">Scorecard</span>
 				</span>
 			</a>
-			<a class="rules-link" href="rules.html">How to play <span aria-hidden="true">↗</span></a>
+			<nav class="scorecard-header-nav" aria-label="Scorecard navigation">
+				<a class="rules-link" href="saves.html#save-current">Save game</a>
+				<a class="rules-link" href="saves.html#saved-games">Load game</a>
+				<a class="rules-link" href="rules.html">How to play <span aria-hidden="true">↗</span></a>
+			</nav>
 		</div>
 	</header>
 
@@ -64,15 +69,6 @@
 					<p class="eyebrow">Scorecard</p>
 					<h2 id="rounds-title">Rounds</h2>
 					<p class="muted">Click or tap cut and first-out; Tab or Enter cycles that round’s number fields.</p>
-				</div>
-				<div class="round-actions" aria-label="Game actions">
-					<a class="button button-primary" href="saves.html#save-current">Save game</a>
-					<a class="button button-secondary" href="saves.html#saved-games">Load game</a>
-					<button type="button" class="button button-secondary" data-action="random-start">Random start</button>
-					<button type="button" class="button button-secondary" data-action="random-teams">Random teams</button>
-					<button type="button" class="button button-secondary" data-action="clear-names">Clear names</button>
-					<button type="button" class="button button-secondary" data-action="clear-scores">Clear scores</button>
-					<button type="button" class="button button-danger" data-action="reset-game">Reset game</button>
 				</div>
 			</div>
 			<div id="rounds-area" class="round-list"></div>

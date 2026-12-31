@@ -7,13 +7,14 @@
 	<meta name="description" content="Save and load named Hand and Foot games on this browser.">
 	<title>Saved Games · Hand and Foot Scorecard</title>
 	<link rel="stylesheet" href="stylesheet.css">
+	<link rel="icon" type="image/webp" href="assets/favicon.webp">
 	<script type="module" src="saves.mjs"></script>
 </head>
-<body>
+<body class="sticky-header-page">
 	<header class="site-header">
 		<div class="site-header-inner">
 			<a class="brand" href="index.html" aria-label="Hand and Foot Scorecard home">
-				<span class="brand-mark" aria-hidden="true">H&amp;F</span>
+				<span class="brand-mark" aria-hidden="true"><img src="assets/banner.webp" alt=""></span>
 				<span>
 					<strong>Hand and Foot</strong>
 					<span class="brand-caption">Saved games</span>
@@ -43,7 +44,7 @@
 			<form id="save-game-form" class="save-game-form">
 				<label for="save-game-name">
 					<span>Game name</span>
-					<input id="save-game-name" name="gameName" type="text" maxlength="60" required autocomplete="off" placeholder="For example, Friday night">
+					<input id="save-game-name" name="gameName" type="text" maxlength="60" required autocomplete="off" placeholder="Player names and date/time">
 				</label>
 				<button type="submit" class="button button-primary">Save game</button>
 			</form>

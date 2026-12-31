@@ -68,6 +68,7 @@ function persist(message = "Saved in this browser.") {
 }
 
 function renderScoreboard() {
+	scoreboard.classList.toggle("score-summary-grid-three-teams", state.numPlayers / 2 === 3);
 	scoreboard.innerHTML = state.teams
 		.slice(0, state.numPlayers / 2)
 		.map((team, teamIndex) => `
@@ -98,7 +99,7 @@ function renderPlayerSetup() {
 				`).join("")}
 			</fieldset>
 		</div>
-		<div class="team-setup-grid">
+		<div class="team-setup-grid${state.numPlayers / 2 === 3 ? " team-setup-grid-three-teams" : ""}">
 			${state.teams.slice(0, state.numPlayers / 2).map((team, teamIndex) => `
 				<fieldset class="team-setup">
 					<legend>${teamLabel(teamIndex)}</legend>
@@ -119,6 +120,13 @@ function renderPlayerSetup() {
 					`).join("")}
 				</fieldset>
 			`).join("")}
+		</div>
+		<div class="setup-actions" role="group" aria-label="Game actions">
+			<button type="button" class="button button-secondary" data-action="random-start">Random start</button>
+			<button type="button" class="button button-secondary" data-action="random-teams">Random teams</button>
+			<button type="button" class="button button-secondary" data-action="clear-names">Clear names</button>
+			<button type="button" class="button button-secondary" data-action="clear-scores">Clear scores</button>
+			<button type="button" class="button button-danger" data-action="reset-game">Reset game</button>
 		</div>
 	`;
 }
@@ -265,9 +273,9 @@ function renderTeamScore(roundIndex, teamIndex) {
 				First team out (+100)
 			</label>
 			<div class="score-input-grid">
-				${field("redThrees", "Red 3s left (−300 each)")}
-				${field("cleanBooks", "Clean books (+500 each)")}
-				${field("dirtyBooks", "Dirty books (+300 each)")}
+				${field("redThrees", "Red 3s left")}
+				${field("cleanBooks", "Clean books")}
+				${field("dirtyBooks", "Dirty books")}
 				${field("cardPoints", "Net card points", "5")}
 			</div>
 			<div class="round-totals">
@@ -287,7 +295,7 @@ function renderTeamScore(roundIndex, teamIndex) {
 function renderRounds() {
 	const teamCount = state.numPlayers / 2;
 	roundsArea.innerHTML = Array.from({ length: state.numPlayers }, (_, roundIndex) => `
-		<article class="round-card">
+		<article class="round-card${teamCount === 3 ? " round-card-three-teams" : ""}">
 			<header class="round-heading">
 				<div>
 					<p class="eyebrow">Round ${roundIndex + 1}</p>

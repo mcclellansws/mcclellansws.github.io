@@ -21,6 +21,7 @@ import {
 	replaceSavedGame,
 	saveState
 } from "../storage.mjs";
+import { suggestSavedGameName } from "../saved-game-name.mjs";
 
 test("round totals include bonuses, book points, red threes, and card points", () => {
 	const score = {
@@ -230,6 +231,60 @@ test("named game slots can be created, loaded, replaced, and deleted", () => {
 
 	deleteSavedGame(storage, savedGame.id);
 	assert.deepEqual(getSavedGames(storage), []);
+});
+
+test("suggested saved game names include active player names and local date/time", () => {
+	const state = createInitialState();
+	state.numPlayers = 6;
+	state.teams = [
+		["Alex", "Blair"],
+		["Casey", "Devon"],
+		["Elliot", "Finley"]
+	];
+	const date = new Date(2026, 11, 30, 17, 37);
+	const dateText = `${date.toLocaleDateString(undefined, {
+		month: "2-digit",
+		day: "2-digit",
+		year: "2-digit"
+	})} ${date.toLocaleTimeString(undefined, {
+		hour: "numeric",
+		minute: "2-digit"
+	})}`;
+
+	assert.equal(
+		suggestSavedGameName(state, 60, date),
+		`Alex, Blair, Casey, Devon, Elliot, Finley - ${dateText}`
+	);
+});
+
+test("suggested names fall back when players are unnamed and preserve date/time when truncated", () => {
+	const date = new Date(2026, 11, 30, 17, 37);
+	const dateText = `${date.toLocaleDateString(undefined, {
+		month: "2-digit",
+		day: "2-digit",
+		year: "2-digit"
+	})} ${date.toLocaleTimeString(undefined, {
+		hour: "numeric",
+		minute: "2-digit"
+	})}`;
+	const unnamedState = createInitialState();
+	assert.equal(
+		suggestSavedGameName(unnamedState, 60, date),
+		`Hand and Foot - ${dateText}`
+	);
+
+	const longNamesState = createInitialState();
+	longNamesState.numPlayers = 6;
+	longNamesState.teams = [
+		["A".repeat(40), "B".repeat(40)],
+		["C".repeat(40), "D".repeat(40)],
+		["E".repeat(40), "F".repeat(40)]
+	];
+	const suggestedName = suggestSavedGameName(longNamesState, 60, date);
+
+	assert.equal(suggestedName.length, 60);
+	assert.ok(suggestedName.endsWith(` - ${dateText}`));
+	assert.ok(suggestedName.includes("..."));
 });
 
 test("invalid saved JSON is returned as a visible load error", () => {

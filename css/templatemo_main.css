@@ -185,11 +185,6 @@ img.slide {
     background-color: rgba(0,0,0,0.5);
 }
 
-#map-canvas {
-	height: 256px;
-	margin-bottom: 10px;
-}
-
 .templatemo-content {
     padding-bottom: 6%;
 }

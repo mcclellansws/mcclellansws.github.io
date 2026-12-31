@@ -1,8 +1,10 @@
+import { suggestSavedGameName } from "./saved-game-name.mjs";
 import {
 	createSavedGame,
 	deleteSavedGame,
 	getSavedGames,
 	loadSavedGame,
+	loadState,
 	replaceSavedGame
 } from "./storage.mjs";
 
@@ -79,13 +81,23 @@ function requireStorage() {
 	return storage;
 }
 
+function prefillGameName() {
+	const loaded = loadState(requireStorage());
+	gameName.value = suggestSavedGameName(loaded.state, gameName.maxLength);
+	return loaded.errors;
+}
+
 form.addEventListener("submit", (event) => {
 	event.preventDefault();
 	try {
 		const savedGame = createSavedGame(requireStorage(), gameName.value);
 		renderSavedGames();
-		gameName.value = "";
-		setStatus(`Saved "${savedGame.name}".`);
+		const errors = prefillGameName();
+		if (errors.length > 0) {
+			setStatus(`Saved "${savedGame.name}". Some current game data could not be read: ${errors.join(" ")}`, true);
+		} else {
+			setStatus(`Saved "${savedGame.name}".`);
+		}
 	} catch (error) {
 		setStatus(`Could not save the game: ${error.message}`, true);
 	}
@@ -138,7 +150,11 @@ list.addEventListener("click", (event) => {
 
 try {
 	storage = window.localStorage;
+	const errors = prefillGameName();
 	renderSavedGames();
+	if (errors.length > 0) {
+		setStatus(`Some current game data could not be read: ${errors.join(" ")}`, true);
+	}
 } catch (error) {
 	setStatus(`Could not read saved games: ${error.message}`, true);
 }
